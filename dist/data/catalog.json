@@ -252,7 +252,7 @@
       "name": "Northstar CRM",
       "url": "https://screenshot-to-scene-06911.lovable.app/",
       "builderUrl": "https://lovable.dev/projects/ba7369c5-e048-442a-a935-cfef408b7173",
-      "status": "Deployed \u00b7 QA pending",
+      "status": "Ready for QA",
       "qa": null,
       "notes": [
         "No results from an evaluation against the shared journey list are recorded."
@@ -270,7 +270,7 @@
       "name": "Northstar CRM",
       "url": "https://magnificent-north-star-sales.base44.app/",
       "builderUrl": "https://app.base44.com/apps/6b24253d1759ced8d64757b1/editor/preview",
-      "status": "Restored \u00b7 QA pending",
+      "status": "Ready for QA",
       "qa": null,
       "notes": [
         "No results from an evaluation against the shared journey list are recorded.",
@@ -296,7 +296,7 @@
       "name": "Northstar CRM",
       "url": "https://northstar-crm.replit.app/",
       "builderUrl": "https://replit.com/@bhackett1/Northstar-CRM",
-      "status": "Deployed \u00b7 QA pending",
+      "status": "Ready for QA",
       "qa": null,
       "notes": [
         "No results from an evaluation against the shared journey list are recorded."
@@ -374,7 +374,7 @@
       "name": "Northstar Docs",
       "url": "https://northstar-knowledge-compass.lovable.app/",
       "builderUrl": "https://lovable.dev/projects/14fdb8c6-9bb4-4566-9ac6-b78938cccb57",
-      "status": "Deployed \u00b7 QA pending",
+      "status": "Ready for QA",
       "qa": null,
       "notes": [
         "No results from an evaluation against the shared journey list are recorded."
@@ -389,7 +389,7 @@
       "name": "Northstar Docs",
       "url": "https://north-star-docs.base44.app/",
       "builderUrl": "https://app.base44.com/apps/6b25890534554958c5a2c52e/editor/preview",
-      "status": "Restored \u00b7 QA pending",
+      "status": "Ready for QA",
       "qa": null,
       "notes": [
         "No results from an evaluation against the shared journey list are recorded.",
@@ -413,7 +413,7 @@
       "name": "Northstar Docs",
       "url": "https://northstar-docs.replit.app/",
       "builderUrl": "https://replit.com/@bhackett1/Northstar-Docs",
-      "status": "Deployed \u00b7 QA pending",
+      "status": "Ready for QA",
       "qa": null,
       "notes": [
         "No results from an evaluation against the shared journey list are recorded."
