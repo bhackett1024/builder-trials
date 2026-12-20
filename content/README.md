@@ -9,3 +9,5 @@ These scenarios were derived from `seed/crm-prompt.txt`, not findings from previ
 `crm-journeys-v3.json` supersedes v2 in the live database as revision 3. Each of the 50 cases now tests one focused behavior, using concise actions and expected results. The shorter cases narrow coverage rather than claiming the former combined checks were executed.
 
 `crm-journeys-v4.json` is live revision 4. It prioritizes basic CRM creation, editing, everyday workflows and persisted agent actions. Each case retains one focused objective. No QA was run for this content update.
+
+`crm-journeys-v5.json` is live revision 5. Removed specification-reference suffixes and clarified standalone calculations, simulated send behavior and campaign fixtures. QA receives the cases independently from the build specification.
