@@ -1,0 +1,7 @@
+# Shared journey revisions
+
+`crm-journeys-v2.json` is the 50-case CRM rewrite saved through the owner editor to the live database as specification revision 2 on 2026-12-20. Each case contains setup, user actions, observable checks, and its original CRM/shared requirement reference. IDs are retained. The builder prompt content is unchanged.
+
+The live database is authoritative. This file is a reviewable content snapshot, not a second runtime data source; changing it alone does not change the site. Original initialization data remains in `seed/`.
+
+These scenarios were derived from `seed/crm-prompt.txt`, not findings from previous trial evaluations. They have not been run as part of this edit.
