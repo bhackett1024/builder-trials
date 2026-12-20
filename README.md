@@ -26,7 +26,7 @@ A score has two separate dimensions: reported bugs found and distinct shared jou
 
 The initial dataset is the December 18, 2026 QA snapshot: 21 planned instances, six deployments, three QA projects, 109 authored journeys, 133 run attempts, and 111 findings. Initial prompts and the 50 CRM cases are preserved. Docs/Issues shared journeys have not yet been authored; do not fabricate historical tests.
 
-Historical intervention and coverage limitations are visible on the site. Base44 CRM rollback remains pending. Docs restoration has no new QA result. Deployed app URLs may serve versions newer than the recorded results.
+Historical intervention and coverage limitations are visible on the site. Both Base44 apps were restored and published December 20, preserving login access. Existing CRM results predate rollback; neither restored deployment has a new QA result. Deployed app URLs may serve versions newer than the recorded results.
 
 ## Updating
 

@@ -1277,7 +1277,7 @@
       "name": "Northstar CRM",
       "url": "https://magnificent-north-star-sales.base44.app/",
       "builderUrl": "https://app.base44.com/apps/6b24253d1759ced8d64757b1/editor/preview",
-      "status": "Rollback pending",
+      "status": "Restored \u00b7 QA pending",
       "qa": {
         "projectId": "proj-northstar-crm-base44-mxsbl3qw",
         "url": "https://qa.replay.io/p/proj-northstar-crm-base44-mxsbl3qw/overview",
@@ -2659,10 +2659,18 @@
       "notes": [
         "Historical results, not a fresh evaluation. Builders received different completion and self-testing follow-ups.",
         "Completed means the latest recorded run reached status completed. Failed, blocked and incomplete are not included. Completion does not mean bug-free.",
-        "Baseline affected: assistant-found and QA-found defects were fed back to the builder. Selective rollback remains pending; login access changes are intended to remain.",
-        "QA dummy workspace limits coverage of workspace creation and invitations."
+        "QA dummy workspace limits coverage of workspace creation and invitations.",
+        "Restored and published December 20, 2026. Base44 reports source baseline c18ecd5 (Implement secure QA login session management), immediately before evaluator-requested dashboard repair 140eefb. Nine authentication-related files differ from baseline to preserve QA access. Product reliability/search/error-handling and nullable agent-context repairs were reverted. Builder history confirms restored source is Current Live.",
+        "Displayed QA results predate this rollback and do not evaluate the restored deployment. No post-rollback product tests or QA runs have been performed."
       ],
-      "builderEvidence": null
+      "builderEvidence": null,
+      "restoration": {
+        "date": "2026-12-20",
+        "baseline": "c18ecd5",
+        "status": "published",
+        "loginChangesPreserved": true,
+        "verification": "Builder source-diff report; Base44 Current Live and publication confirmation. No product testing."
+      }
     },
     {
       "id": "crm-replit",
@@ -4337,10 +4345,18 @@
       "qa": null,
       "notes": [
         "No automated Replay QA project or result has been recorded. Builder self-tests are not counted as QA scores.",
-        "Production restored to the checkpoint before assistant-requested TooltipProvider repair. Editable builder version was not confirmed reset. No QA rerun after restoration.",
-        "Earlier manual observations are excluded from automated scores."
+        "Earlier manual observations are excluded from automated scores.",
+        "On December 20, 2026, both editable source and production were restored to checkpoint 6b2597d4c833e744adbc98f1 / commit 4476fa95d70b650728fb354252091eabf39d6385. Base44 reports a byte-identical source tree, reverting only the TooltipProvider repair in src/routes/__root.jsx. Version history confirms Current Live. Login settings and application data were preserved. No product tests or automated QA were run after restoration."
       ],
-      "builderEvidence": "Builder reports 22 backend tests and 10 permission checks; browser automation unavailable."
+      "builderEvidence": "Builder reports 22 backend tests and 10 permission checks; browser automation unavailable.",
+      "restoration": {
+        "date": "2026-12-20",
+        "baseline": "4476fa95d70b650728fb354252091eabf39d6385",
+        "checkpoint": "6b2597d4c833e744adbc98f1",
+        "status": "published",
+        "loginChangesPreserved": true,
+        "verification": "Builder byte-identical tree report; Base44 Current Live and publication confirmation. No product testing."
+      }
     },
     {
       "id": "docs-replit",
