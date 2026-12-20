@@ -1,0 +1,202 @@
+[
+  {
+    "id": "QA-CRM-001",
+    "name": "Logout blocks record access. Sign in and open a contact, then sign out and revisit its detail URL. Verify the contact is no longer accessible without signing in. (Shared accounts)"
+  },
+  {
+    "id": "QA-CRM-002",
+    "name": "Workspace contact isolation. Create a uniquely named contact in workspace A, then switch to workspace B and search for it. Verify it is absent from B’s results. (Shared accounts)"
+  },
+  {
+    "id": "QA-CRM-003",
+    "name": "Viewer cannot edit a contact. As a viewer, open a contact and attempt to change its phone through any available editing action. Verify the change is unavailable or rejected and the phone remains unchanged. (Shared permissions)"
+  },
+  {
+    "id": "QA-CRM-004",
+    "name": "Global search opens the matching record. Create a company with a unique name and find it using global search. Open the result and verify it leads to that company’s detail. (Shared interface)"
+  },
+  {
+    "id": "QA-CRM-005",
+    "name": "Contact edits persist. Create a contact with a unique email, change its phone number and save. Reload its detail and verify the new phone number is retained. (CRM01)"
+  },
+  {
+    "id": "QA-CRM-006",
+    "name": "Duplicate emails ignore letter case. Create a contact, then attempt another in the same workspace with the same email in uppercase. Verify the duplicate is flagged and no second contact is created. (CRM01)"
+  },
+  {
+    "id": "QA-CRM-007",
+    "name": "Bulk contact owner change. Select two of three contacts and bulk-assign them to another owner. Verify only the selected contacts receive that owner. (CRM01)"
+  },
+  {
+    "id": "QA-CRM-008",
+    "name": "CSV import maps columns. Import a two-contact CSV whose name and email headings differ from the app’s field names. Map the columns and verify the resulting contacts have the correct names and emails. (CRM01)"
+  },
+  {
+    "id": "QA-CRM-009",
+    "name": "CSV export preserves contact values. Create a contact whose name contains a comma and export contacts to CSV. Parse the file and verify that contact’s name and email match its stored values. (CRM01)"
+  },
+  {
+    "id": "QA-CRM-010",
+    "name": "Restore a deleted contact. Create a contact, move it to Trash using recoverable deletion, then restore it. Verify its original name and email reappear in the contact list. (CRM01; Shared Trash and restore)"
+  },
+  {
+    "id": "QA-CRM-011",
+    "name": "Saved contact filters persist. Filter contacts by owner and lifecycle, then save the view. Reload and reopen it; verify both criteria are restored and only contacts matching both appear. (Shared saved views)"
+  },
+  {
+    "id": "QA-CRM-012",
+    "name": "Company edits persist. Create a company, change its employee count from 25 to 30 and save. Reload its detail and verify the employee count is 30. (CRM02)"
+  },
+  {
+    "id": "QA-CRM-013",
+    "name": "Unlinking preserves the contact. Associate a contact with a company, then remove that association. Verify the contact still exists independently and is no longer linked to that company. (CRM02)"
+  },
+  {
+    "id": "QA-CRM-014",
+    "name": "Negative deal amounts are rejected. Open a deal and attempt to save a negative amount. Verify input is prevented or rejected and the stored amount remains unchanged. (CRM04)"
+  },
+  {
+    "id": "QA-CRM-015",
+    "name": "Stage move sets default probability. Move a New deal to Proposal. Reload its detail and verify its stage is Proposal and its probability is 50%. (CRM03)"
+  },
+  {
+    "id": "QA-CRM-016",
+    "name": "Lost requires a reason. Attempt to move an open deal to Lost without a reason. Verify the transition is rejected; provide a reason and verify the Lost transition then succeeds. (CRM03)"
+  },
+  {
+    "id": "QA-CRM-017",
+    "name": "Pipeline owner filter agrees across views. Create deals owned by two users and filter the pipeline to one owner. Verify the board and table both show only that owner’s deals. (CRM04)"
+  },
+  {
+    "id": "QA-CRM-018",
+    "name": "Bulk deal stage change. Select two of three open deals and bulk-move them to Negotiation. Verify the selected deals change stage and the unselected deal does not. (CRM04)"
+  },
+  {
+    "id": "QA-CRM-019",
+    "name": "Quote discount arithmetic. Create a quote with three units at 19.99 and two units at 10.00, applying a 25% discount only to the second line. Verify the total is 74.97. (CRM05)"
+  },
+  {
+    "id": "QA-CRM-020",
+    "name": "Sending a quote creates an outbox entry. Send a Draft quote through the simulated-send action. Verify the quote becomes Sent and one corresponding outbox entry persists after reload. (CRM05)"
+  },
+  {
+    "id": "QA-CRM-021",
+    "name": "Quote acceptance persists. Explicitly accept a quote using the app’s local acceptance action. Reload the quote and verify its status is Accepted. (CRM05)"
+  },
+  {
+    "id": "QA-CRM-022",
+    "name": "Activity edits persist. Log a call on a contact, then edit its outcome. Reload the contact’s timeline and verify the call shows the new outcome without a duplicate activity. (CRM06)"
+  },
+  {
+    "id": "QA-CRM-023",
+    "name": "Completed tasks are not overdue. Create an incomplete task due yesterday and verify it appears in the overdue scope. Complete it and verify it disappears from that scope. (CRM06)"
+  },
+  {
+    "id": "QA-CRM-024",
+    "name": "Reply send persists once. Send a uniquely worded reply in an inbox thread. Reload and verify exactly one copy of the reply and its corresponding simulated outbox entry exist. (CRM07)"
+  },
+  {
+    "id": "QA-CRM-025",
+    "name": "Missing template values are identified. Create a template using a supported contact variable and preview it for a contact missing that value. Verify the preview warns about the missing value rather than inventing it. (CRM07)"
+  },
+  {
+    "id": "QA-CRM-026",
+    "name": "Segments combine conditions with AND. Create contacts matching both, either, or neither of two chosen lifecycle/owner conditions. Create a segment combining those conditions and verify its preview includes only contacts matching both. (CRM08)"
+  },
+  {
+    "id": "QA-CRM-027",
+    "name": "Campaign draft edits persist. Create a Draft campaign with a segment, template and owner. Change its name, save and reload; verify the new name is retained. (CRM08)"
+  },
+  {
+    "id": "QA-CRM-028",
+    "name": "Campaign suppresses unsubscribed recipients. Run a campaign whose segment contains one subscribed and one unsubscribed contact. Verify only the subscribed contact receives a simulated message, with sent count 1 and excluded count 1. (CRM08)"
+  },
+  {
+    "id": "QA-CRM-029",
+    "name": "Ticket assignment persists. Create a ticket assigned to one member, then reassign it to another. Reload its detail and verify the new owner is retained. (CRM09)"
+  },
+  {
+    "id": "QA-CRM-030",
+    "name": "Ticket resolution requires a note. Attempt to resolve a ticket without a resolution note. Verify resolution is rejected; supply a note and verify the ticket can then become Resolved. (CRM09)"
+  },
+  {
+    "id": "QA-CRM-031",
+    "name": "Weighted pipeline calculation. In a report scope containing only two open deals, set amounts/probabilities to 10000 at 50% and 20000 at 25%. Open the weighted pipeline report and verify it shows 10000. (CRM10)"
+  },
+  {
+    "id": "QA-CRM-032",
+    "name": "Report owner filter is consistent. Create one deal for owner A and another for owner B. Filter a deal report to A and verify its chart, KPI and source table all exclude B’s deal. (CRM10)"
+  },
+  {
+    "id": "QA-CRM-033",
+    "name": "Removing a populated stage requires replacement. As admin, remove a stage containing a test deal. Verify removal requires a replacement stage and the deal is assigned to that replacement afterward. (CRM11)"
+  },
+  {
+    "id": "QA-CRM-034",
+    "name": "Custom contact field persists. As admin, add a text contact field. Enter a value for it on a contact, save and reload; verify the value appears in the contact detail. (CRM11)"
+  },
+  {
+    "id": "QA-CRM-035",
+    "name": "Assignment notification links to its record. Assign a task to another test user. As that user, open the resulting in-app notification and verify it leads to the assigned task. (Shared notifications)"
+  },
+  {
+    "id": "QA-CRM-036",
+    "name": "Company list sorting. Create companies with distinct names and sort the company list by name. Verify the displayed names follow the selected alphabetical order. (Shared list sorting)"
+  },
+  {
+    "id": "QA-CRM-037",
+    "name": "Concurrent edits do not silently overwrite. Open one contact in two sessions. Save a phone change in the second session, then save a conflicting phone change from the first session’s stale view. Verify the app reports or resolves the conflict instead of silently losing the newer edit. (Shared concurrency)"
+  },
+  {
+    "id": "QA-CRM-038",
+    "name": "Failed save preserves input. Enter contact details and use the QA harness to interrupt the save request. Verify an error is shown and the entered details remain available for retry. If the harness cannot interrupt requests, mark the test blocked. (Shared error recovery)"
+  },
+  {
+    "id": "QA-CRM-039",
+    "name": "Deal stage can change without dragging. Open a deal and use a non-drag stage-change action to move it to Qualified. Verify the new stage persists after reload. (CRM04; Shared accessibility)"
+  },
+  {
+    "id": "QA-CRM-040",
+    "name": "Assistant conversation history persists. Ask the assistant a uniquely worded question, then start a new conversation. Reload and reopen the earlier conversation; verify the original question and response remain. (Shared agent history)"
+  },
+  {
+    "id": "QA-CRM-041",
+    "name": "Assistant brief cites account facts. Create a company with a linked open deal of known amount. Ask for an account briefing and verify it reports that deal’s actual amount with a link to the deal. (CRM agent: account briefing)"
+  },
+  {
+    "id": "QA-CRM-042",
+    "name": "Assistant creates a linked follow-up task. For an open deal owned by the test user, closing this month with no activity in two weeks, ask the assistant to create a follow-up task with an explicit assignee and due date. Apply its proposal and verify the task exists with those values and links to the deal. (CRM agent: pipeline follow-up)"
+  },
+  {
+    "id": "QA-CRM-043",
+    "name": "Assistant clarifies ambiguous company matches. Create two similarly named companies and ask the assistant to attach a new contact to the ambiguous company name. Verify it asks which company is intended before proposing the association. (CRM agent: contact updates)"
+  },
+  {
+    "id": "QA-CRM-044",
+    "name": "Assistant bulk update respects selection. Select two of three open deals and ask the assistant to move “these deals” to Negotiation. Apply the proposal and verify only the selected deals change stage. (CRM agent: deal updates)"
+  },
+  {
+    "id": "QA-CRM-045",
+    "name": "Assistant drafting does not send. Ask the assistant to draft a reply to an inbox thread and save the draft. Verify the draft exists but no sent reply or outbox entry is created. (CRM agent: email drafts)"
+  },
+  {
+    "id": "QA-CRM-046",
+    "name": "Assistant quote uses catalog prices. Create a catalog product priced at 19.99 and ask the assistant to draft a quote for three units. Verify the proposal uses that product and calculates 59.97. (CRM agent: quotes)"
+  },
+  {
+    "id": "QA-CRM-047",
+    "name": "Assistant campaign draft uses requested segment. Create Qualified and Lead contacts sharing a unique tag. Ask the assistant to prepare a campaign for Qualified contacts with that tag. Verify its recipient preview includes the Qualified contacts and excludes the Leads. (CRM agent: campaigns)"
+  },
+  {
+    "id": "QA-CRM-048",
+    "name": "Assistant response draft does not resolve ticket. Ask the assistant to draft a response to an unresolved ticket and save the draft. Verify the ticket remains unresolved. (CRM agent: ticket triage)"
+  },
+  {
+    "id": "QA-CRM-049",
+    "name": "Cancelling a proposal makes no change. Ask the assistant to change a contact’s phone, then cancel the proposal. Reload the contact and verify its original phone number remains. (Shared agent Cancel)"
+  },
+  {
+    "id": "QA-CRM-050",
+    "name": "Stop prevents remaining agent actions. Apply a proposal containing several task-creation actions and stop execution while actions remain. Verify completed tasks remain and no subsequent tasks are created. If execution cannot be stopped in time, mark the check unverified. (Shared agent Stop)"
+  }
+]
