@@ -4,7 +4,7 @@ Public comparison of app builders against shared specifications and automated QA
 
 ## Run and verify
 
-Requires Node 20+ and Python 3; there are no package dependencies.
+Requires Node 20+ and Python 3; no package dependencies.
 
 ```sh
 npm test
@@ -14,26 +14,18 @@ npm start
 
 Open http://localhost:4173. Static deploy output is `dist/`.
 
-## Data model
+## Model
 
-`dist/data/catalog.json` is the public, versioned source of truth:
+`dist/data/catalog.json` contains specifications (original prompts and shared journey lists) and apps (specification instances tagged with a builder, deployment and QA project links).
 
-- **Specification**: stable ID, title, source document, original prompt text file, and one shared list of intended test journeys.
-- **App**: stable ID, specification ID, builder, deployed URL, builder URL, baseline notes and optional QA snapshot.
-- **QA snapshot**: project URL, timestamp, findings, authored journeys and all run attempts. Never include secrets or private account information.
+`qaProject` is separate from `qa`: a project can exist without any accepted comparison result. `qa: null` means no comparable results. The comparison shows no bug count or completion score for those entries.
 
-A score has two separate dimensions: reported bugs found and distinct shared journeys completed. Completion uses the latest recorded run for each specified case, not retry count and not merely an authored journey. `completed` status is not a claim of bug-free execution. Untested results remain null.
+All previous QA results were removed from the current dataset because they were not based on the shared journey list. Findings, runs, recordings, coverage and builder self-test results are not published in the current index. No new QA was launched as part of this removal. Existing QA services and Git history have not been deleted or rewritten.
 
-The initial dataset is the December 18, 2026 QA snapshot: 21 planned instances, six deployments, three QA projects, 109 authored journeys, 133 run attempts, and 111 findings. Initial prompts and the 50 CRM cases are preserved. Docs/Issues shared journeys have not yet been authored; do not fabricate historical tests.
+The inventory retains 21 planned instances, six deployed apps and three QA project references. Original build prompts and the assistant-authored 50-case CRM journey list are retained. Docs and Issues shared journey lists are not yet defined.
 
-Historical intervention and coverage limitations are visible on the site. Both Base44 apps were restored and published December 20, preserving login access. Existing CRM results predate rollback; neither restored deployment has a new QA result. Deployed app URLs may serve versions newer than the recorded results.
-
-## Updating
-
-Edit the JSON and prompt files, keeping IDs stable. Preserve the existing snapshot in version control before updating results. Run tests and update expected snapshot counts when intentionally importing a newer dataset. Never replace unknown results with zero. Changes to specification journeys should have an explicit version boundary before comparing old results with new denominators.
-
-The site runs entirely in the browser. It does not call private QA APIs, alter builder apps, or launch tests. QA links/recordings can require separate authentication. Filters are shareable in the URL hash; a filtered CSV can be exported from the comparison table.
+Future accepted QA results must come from the shared specification journey list and identify the evaluated deployment/version. Count distinct completed cases, not retries. Unknown results must never be represented as zero. Do not feed evaluator-found product defects back into the baseline build; record login-enablement changes separately.
 
 ## Hosting
 
-The `.openai/hosting.json` manifest identifies the hosted Site. Publish the unchanged `dist/` assets to any static host, or use the Sites source/deploy workflow. No database or runtime secrets are needed.
+The `.openai/hosting.json` manifest identifies the hosted Site. The website is static and does not call private QA APIs or initiate tests. QA project links can require separate authentication. Filters are shareable in the URL hash; the current filtered table can be exported as CSV.
