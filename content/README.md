@@ -7,3 +7,5 @@ The live database is authoritative. This file is a reviewable content snapshot, 
 These scenarios were derived from `seed/crm-prompt.txt`, not findings from previous trial evaluations. They have not been run as part of this edit.
 
 `crm-journeys-v3.json` supersedes v2 in the live database as revision 3. Each of the 50 cases now tests one focused behavior, using concise actions and expected results. The shorter cases narrow coverage rather than claiming the former combined checks were executed.
+
+`crm-journeys-v4.json` is live revision 4. It prioritizes basic CRM creation, editing, everyday workflows and persisted agent actions. Each case retains one focused objective. No QA was run for this content update.
