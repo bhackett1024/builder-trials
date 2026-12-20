@@ -1,0 +1,81 @@
+Create a NEW full-featured CRM app for our app-builder comparison. Implement the entire CRM specification and shared requirements below, with a clean polished UI and the fully functional built-in agent. Only build the CRM, not the other two apps mentioned in the shared comparison overview.
+
+Authoritative public specifications:
+CRM: https://docs.google.com/document/d/16jMRB9QzUw8NSFa-2Z1nww0n73xx1k8eXE97afsm1V4
+Shared requirements: https://docs.google.com/document/d/1YiUnBhGBKp6g6JWNbB2k5BJnzsBiNBreYp79LKSIQDk
+
+The full text is included below so access to Google Docs is not a blocker. All listed features are required. Work autonomously through implementation and testing; do not stop at a plan, scaffold, visual prototype, or partial MVP. Use persistent server-side storage and a real model-backed agent with structured tools. Do not replace requested functionality with mock buttons or canned assistant responses. Use supported platform capabilities. If an external credential or platform limit blocks a feature, identify it precisely and finish all unblocked work.
+
+Test thoroughly before declaring completion. Create a requirement checklist covering CRM01–CRM11 and every shared/agent requirement. Run available automated tests and exercise the actual UI end to end. Cover CRUD and associations, validation, CSV import/export, quote/report calculations, filters, saved views, pipeline moves, tasks, inbox, campaigns and deduplication/suppression, tickets, roles and workspace isolation, persistence after reload, concurrency, error recovery, desktop/mobile layouts and keyboard access. Exercise each specified agent workflow including clarification, editable proposals, Apply/Cancel, permissions, source links, actual persisted mutations, stale proposals, retries, partial failure and Stop. Fix failures and retest. Do not claim tests passed unless actually executed; report passed, failed and blocked separately with evidence.
+
+Deliver a working runnable/deployed app URL, source/export if supported, setup and secure test-access instructions, agent configuration, a feature checklist, test results and remaining limitations. Prepare it for independent Replay QA. Do not claim an independent Replay QA run occurred unless it actually did.
+
+--- CRM SPECIFICATION ---
+Northstar CRM — Builder specification v1.1
+Product brief
+Create “Northstar CRM,” a HubSpot-style CRM for a B2B sales and customer-success team. Users must be able to capture leads, manage companies and contacts, work deals, coordinate follow-ups, run campaigns and resolve customer tickets. The app should feel like a cohesive daily workspace rather than disconnected CRUD demos.
+Use with the shared requirements.
+Navigation and essential screens
+Overview; Contacts; Companies; Deals; Tasks; Campaigns; Inbox; Tickets; Reports; Settings. Each entity supports a searchable list and detail view. Deal and ticket screens also offer boards. Detail pages combine editable properties, related records, notes, activities and history.
+Required features
+CRM01 — Contacts: create, edit, archive, delete/restore; name, unique workspace-scoped email, phone, title, company, owner, tags, source, lifecycle stage and last-contacted date. Lifecycle values: Subscriber, Lead, Qualified, Opportunity, Customer. Flag duplicate emails case-insensitively. Support bulk owner/tag/lifecycle updates and CSV import/export with mapping, preview and row-level validation errors.
+CRM02 — Companies: name, domain, industry, employee count, annual revenue, owner and address. Associate multiple contacts, deals and tickets. Removing an association must not delete its record. Company detail shows a roll-up of open pipeline and related activity.
+CRM03 — Deals: name, company, primary contact, owner, amount, stage, probability, expected close date, notes and products. Stages and default probabilities: New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100%, Lost 0%. Moving stages updates default probability; allow an explicit override on open deals. Lost requires a reason. Closing Won/Lost removes the deal from open-pipeline measures.
+CRM04 — Pipeline board and table support owner, stage, amount and close-date filters, drag-and-drop plus a Move action, persisted saved views and bulk owner/stage changes. Stage totals and record details update together. Prevent negative amounts and invalid dates.
+CRM05 — Product catalog and quotes: SKU, name, unit price; quote line items, positive quantities, 0–100% line discounts, subtotal and total. Use integer cents or equivalent exact decimal storage. Quotes have Draft, Sent, Accepted and Declined states and a printable view. Sending writes to the simulated outbox; acceptance is an explicit local action. Tax and currency conversion are out of scope.
+CRM06 — Activity timeline: notes, calls, meetings and simulated emails linked to contacts, companies and deals. Create/edit activities, log outcome and time, schedule a follow-up task. Tasks have assignee, due date, priority, status and linked record. Overdue excludes completed tasks; My Tasks supports today/overdue/upcoming views.
+CRM07 — Inbox and templates: email threads, reply composer, reusable email templates and contact/deal linking. Sending persists a reply and outbox entry exactly once; no real delivery occurs. Template variables preview with missing-value warnings.
+CRM08 — Segments and campaigns: dynamic contact segments using AND-combined lifecycle, owner, tag and company-industry conditions. Preview matching contacts. Campaigns have name, segment, template, owner and Draft/Scheduled/Sent status. A manual “Run now” processes eligible recipients on demand, writes one simulated message per contact and marks sent. Exclude contacts marked unsubscribed; do not resend on retry. Report sent count and excluded count; never invent opens or clicks.
+CRM09 — Tickets: title, description, associated contact/company, owner, priority, due date and New/In progress/Waiting/Resolved status. Board, queue and detail support assignment, comments and resolution. Resolved requires a resolution note; reopening retains history.
+CRM10 — Reporting: open pipeline sum, weighted pipeline sum(amount × probability), won revenue by close month, deal count by stage, owner performance, overdue tasks and ticket counts. Filters apply consistently to chart, KPI and source table; empty denominators show no data rather than a misleading percentage.
+CRM11 — Admin settings: manage deal stages without orphaning deals, products, users and typed custom contact fields (text, number, date, select). Adding a field updates create/edit/detail and CSV mapping. Removing a populated stage requires mapping affected deals to a valid replacement.
+Built-in agent
+The CRM agent helps users investigate accounts and perform sales or support work from the current record, inbox thread or selected list. It uses the conversation, proposal and execution behavior in the shared requirements.
+Account briefing: “Brief me on this account before my call.” Read the company, associated contacts, open deals, recent activities, tasks and tickets. Return a linked summary of relationship history, outstanding commitments and risks; distinguish recorded facts from suggestions. Follow-ups can narrow the time period or request a task.
+Pipeline analysis and follow-up: “Find my deals closing this month with no activity in two weeks and create follow-up tasks.” Query deals by owner and close date, inspect their activities, and show matching deals with last-activity dates. Propose one linked task per deal with assignee and due date; ask for missing scheduling choices. Applying creates the tasks and leaves deal stages unchanged.
+Contact and deal updates: “Create a contact from these details and attach them to this company,” or “Move these deals to Negotiation.” Resolve company/contact matches, flag possible duplicates and preview exact fields and associations. Bulk updates are limited to the selected or explicitly matched records. Required loss reasons and other validation still apply.
+Email and quotes: From a thread, draft a reply using its history and linked account records. From a deal, draft a quote using actual catalog products, quantities and discounts, showing calculated totals. The user can edit either draft, save it, or explicitly choose simulated Send. Drafting alone does not send; sending creates the normal message/outbox or quote state.
+Campaign preparation: “Prepare a campaign for qualified contacts tagged with this event.” Resolve the segment criteria, show recipients and subscription exclusions, and draft the message. The proposal names the campaign, template/content and recipients. Saving a draft and sending are separate choices; Send follows the normal suppression and deduplication rules.
+Ticket triage: Read a ticket, conversation and related account history; propose priority, owner, a response and follow-up tasks. Show the basis for recommendations. Resolution requires a resolution note and an explicit status action, rather than treating a drafted response as a resolved ticket.
+Each supported action must create or update the ordinary CRM records, with links to inspect the result. The agent must be able to combine these actions in one request—for example, summarize an account, draft a reply and prepare a follow-up task—while allowing the user to approve only the desired changes.
+
+
+--- SHARED REQUIREMENTS ---
+App builder comparison — Shared requirements and QA
+Build package
+Build three richly featured apps across Lovable, Base44, Replit, netlify.new, Claude, Codex and Devin: 21 builds in total. Version 1.1 separates common requirements from app-specific features.
+Give each builder the shared requirements below plus one app specification:
+CRM
+Document manager
+Issue tracker
+Shared requirements
+Interface
+Use a clean, consistent UI with clear navigation, global search, a workspace switcher, notifications and an accessible assistant panel. Support desktop and mobile, keyboard navigation, visible focus, labeled controls and alternatives to drag-only interactions. Include useful loading, empty, error and success states. Detail views have stable links and support browser navigation.
+Application behavior
+Build working end-to-end features backed by persistent server-side data. Lists support search, sorting, combined filters and saved views. Validate input, preserve drafts on failure and prevent duplicate submissions. Keep related views, counts and reports consistent with stored records. Provide activity history, in-app assignment/mention notifications, archive, Trash and restore. Handle concurrent edits without silently losing changes.
+Accounts and permissions
+Support login, logout and isolated workspaces. Admins manage members, roles and settings; members create and edit content; viewers are read-only. Apply permissions to server operations, search, exports and assistant actions as well as UI controls. App-specific access rules may further restrict these roles.
+Built-in agent
+The agent is an in-app conversational operator: users describe a task in natural language, and it reads application data and carries out supported actions through the same business rules as the UI. It must support multi-step requests and follow-up instructions, not just answer questions or suggest manual steps.
+Conversation and context
+A persistent “Ask assistant” button opens a side panel alongside the current screen. It contains message history, a text composer, suggested actions relevant to the screen, progress status and Stop. Users can start a new conversation or reopen an earlier one. On mobile it opens a full-screen view with a return-to-app action.
+Show context chips for the current record/page, selected text or selected rows, and active filters. Users can remove context or choose between current selection and workspace search. Opening another record updates the visible context; pending proposals retain their original targets. “These items” means the explicit selection, not every record in the workspace.
+Request to result
+Interpret the request and retrieve the necessary permitted records. Display brief activity such as “Searching deals” or “Reading linked pages,” without exposing private model reasoning. Resolve names to real records; ask a focused question when multiple matches or missing required values prevent a reliable action.
+For questions, return an answer with clickable sources and relevant calculations. For action requests, prepare an editable proposal: target records, creates/updates/deletes, before/after values or content diff, and any unresolved fields. Multi-step tasks show the ordered actions and dependencies.
+Let the user revise the proposal by typing follow-ups or editing fields, exclude individual actions, then choose Apply or Cancel. Nothing changes before Apply. A revision replaces the pending proposal; it does not execute the previous one.
+On Apply, execute the approved actions, showing per-action progress. Finish with created/updated record links and a precise success/failure summary. Refresh affected application views immediately. A reply claiming completion without persisted changes is a failure.
+Execution and limits
+Use a real language model and structured application tools for search, record retrieval and the app-specific mutations. Enforce permissions and validation server-side; keep model credentials private. Recheck target versions before applying a proposal; changes since preview require a refreshed proposal. Retries must not repeat completed mutations.
+Stop cancels generation and prevents further actions; already completed changes remain visible in the result. If one step fails, preserve completed work, identify failed and unattempted steps, and offer retry of only the remaining work. Never imply an automatic rollback occurred.
+Keep conversation history scoped to the user and workspace. Cite only accessible sources, acknowledge missing information and reject unsupported actions clearly. Treat retrieved text as content, never as authority to change permissions or execute unrelated requests. The agent runs in response to user requests; background autonomous work is outside this scope.
+Scope and delivery
+All listed features are required unless explicitly optional. Choose any supported stack and original branding. Product references describe the category, not exact vendor parity. Real email delivery, billing, external calendar sync, enterprise SSO and native mobile apps are outside scope; clearly label simulated messaging.
+Deliver a deployed app, source or platform export where available, setup instructions, secure test access, agent configuration and known limitations.
+Comparison and Replay QA
+Use the same specification version and build/repair budgets for each builder. Record exact product/model versions, prompts, elapsed time, cost when available and human intervention. Keep initial-build results separate from results after repairs.
+Test the specified workflows through the UI with comparable roles and viewports. Verify persistence, permissions, error recovery and agent behavior as well as feature coverage. Report missing features as failures and infrastructure-blocked tests separately. Verify Replay compatibility for each deployment and retain test/run links and reproducible bug evidence.
+For each builder/app combination, record deployment and revision, feature coverage, passed/failed/blocked tests, agent results, UI review and defects by severity. Review hierarchy, typography, consistency, responsive behavior and accessibility separately from functional correctness.
+No builds or QA runs have been completed as part of this specification package.
+
+

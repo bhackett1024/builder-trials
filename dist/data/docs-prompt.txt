@@ -1,0 +1,132 @@
+Build a NEW, separate project named Northstar Docs: a complete, richly featured Notion-style document manager with a clean, polished UI and a real tool-backed built-in agent. Implement ALL requirements below, not a mockup or first-pass scaffold. The robust rich text editor is a central acceptance requirement. Do not modify the existing Northstar CRM project. Use real persistent backend storage, file uploads and server-enforced permissions. Fully implement and test browser workflows, fix failures and report actual tests/remaining limitations. Deliver production deployment and secure independent QA access. Do not buy credits or change billing. Track builder credits used for this app separately if available. Do not add seed-data requirements. Start building now; use the full pasted specification rather than relying on access to Google Docs links.
+
+Specification: https://docs.google.com/document/d/1Fb25269_CUwMrJCRPpmMq53nwpuzdou_9EYCD0cMgLk
+Shared: https://docs.google.com/document/d/1YiUnBhGBKp6g6JWNbB2k5BJnzsBiNBreYp79LKSIQDk
+
+Northstar Docs — Builder specification v1.1
+
+Product brief
+
+Create “Northstar Docs,” a Notion-style document and knowledge manager for a product organization. Users organize a knowledge base, write structured pages, maintain lightweight databases, collaborate through comments and use an embedded assistant to find and update knowledge.
+
+Use with the shared requirements.
+
+Navigation and essential screens
+
+Sidebar with workspace, search, favorites, teamspaces, nested page tree and Trash. Home shows recent pages, favorites and assigned mentions. Main surfaces include a block editor, database table/board/calendar, search results, page history, sharing panel and settings. Use a calm, readable writing surface with contextual controls.
+
+Required features
+
+DOC01 — Hierarchy: teamspaces, nested pages at least four levels deep, create/rename/duplicate/move/archive/delete/restore, breadcrumbs and favorites. Reorder by drag plus menu alternatives. Prevent moving a page under itself or a descendant. Duplicating creates new IDs and preserves content without altering the original.
+
+DOC02 — Robust rich text editor: use a mature structured editor engine such as ProseMirror/Tiptap, Lexical or an equivalent; a textarea, Markdown-only input, or custom contenteditable demo is insufficient. Support paragraphs, H1–H3, nested bulleted/numbered lists with indent/outdent, checklists, quotes, dividers, code blocks with language and syntax highlighting, images with upload/alt text/captions/resize, editable tables with header rows and add/remove rows/columns, and stable internal page links. Inline formatting: bold, italic, underline, strike, inline code, text/highlight color and editable links. Include accessible toolbar and selection toolbar, slash insertion, keyboard shortcuts, block drag plus keyboard/menu move alternatives, duplicate/delete, and predictable undo/redo for typing, formatting and structural operations. Preserve selection/caret when formatting and when opening the assistant; support mixed formatting, multiline selections, list Enter/Backspace/Tab behavior, IME composition and Unicode. Paste plain text, Markdown and sanitized rich HTML with sensible structure, including lists/tables; copying and pasting must not execute scripts or corrupt the document. Find/replace within a page; read-only mode disables all mutations. Persist a structured document with stable block IDs rather than lossy text; keep comments and references anchored across editing and reordering. Verify long documents (at least 100 blocks), rapid edits, repeated undo/redo, image/table edits, reload, navigation and save failure recovery in a real browser. Editor formatting and block structure must survive autosave, export/import where representable, version restore and scoped agent edits.
+
+DOC03 — Autosave with visible Saving/Saved/Error state and recoverable local draft. Reloading after Saved restores content, block order and formatting. Navigation during pending/failed save warns or retains the draft. A delayed response from an older save cannot overwrite newer edits.
+
+DOC04 — Page references: inline internal links, backlinks and page mentions. Links survive title changes and moves. Deleting a target shows an unavailable reference without silently redirecting; restoring reconnects it. Search matches permitted titles and body content, with snippets and filters by teamspace, author and updated date.
+
+DOC05 — Databases: a database contains rows that open as pages. Properties include title, text, number, select, multi-select, date, checkbox and person. Create/rename/reorder properties and options; changing types must warn about incompatible values rather than lose data silently. Rows support create/edit/duplicate/delete/restore.
+
+DOC06 — Database views: table, board grouped by select, calendar by date. Persist named filters, sorts, grouping and visible properties. Support AND-combined filters and at least two sort keys. Editing a card/row updates every view. Board moves update the grouping property; calendar moves update date. Include count and numeric sum summaries over the filtered set.
+
+DOC07 — Database relations: link rows to a second database, open related rows, and show a rollup count of related records. Deleting a relation target must not crash views or leave a false count. Support templates for pages and database rows, retaining structure and default properties.
+
+DOC08 — Collaboration: page comments and block-anchored comments, replies, resolve/reopen, mentions and unread notifications. Comments remain attached through block reorder; deleted blocks leave an explicit detached-thread state. Two sessions can read updates without reload; simultaneous edits must merge safely or show a recoverable conflict.
+
+DOC09 — History: saved versions include author and time; inspect a prior version and restore it through confirmation. Restoring creates a new version, retaining later history. At minimum show changed content through before/after views.
+
+DOC10 — Sharing: teamspace membership and page-level view/comment/edit permissions. Workspace admins manage access; non-admin page editors can edit content but cannot grant access. Comment access permits comments but not document edits. A child normally inherits its parent; an admin can restrict it further. A viewer workspace role always caps access at read-only. Moves must preview any resulting access change. Public sharing is optional and disabled by default.
+
+DOC11 — Import/export: import Markdown into a page, including headings/lists/code; export a page as Markdown plus a manifest of attachments. Upload PNG/JPEG images and PDF attachments with filename, type, size and download action. Reject unsupported types and files larger than 10 MB without losing the document.
+
+DOC12 — Templates and workspace management: meeting notes, project brief and decision record templates; admin can create templates, rename teamspaces and manage membership. Trash lists deleted content and supports restoring descendants with the parent; access must be rechecked on restore.
+
+Built-in agent
+
+The document agent works alongside the editor and database views. It reads the current page or selected blocks by default and can search permitted pages when the user asks a broader question. It uses the shared conversation and proposal behavior.
+
+Knowledge answers: “What decisions have we made about this project?” Search relevant pages, inspect matching passages and return a concise answer with links to the exact pages/blocks. Show conflicting sources rather than silently choosing one. If the evidence is absent, say what could not be established.
+
+Writing and rewriting: “Make this section shorter” operates on selected blocks; “Draft a project brief from these notes” proposes a new page. Preview an inline before/after diff or the full proposed new document. Preserve formatting, links and blocks outside the requested scope. The user can refine tone or content before Apply.
+
+Meeting notes to tasks: “Turn the action items on this page into tasks.” Extract each action, owner and date from the text, leaving missing values unresolved rather than inventing them. Ask which task database to use if ambiguous, map its properties, and preview rows with links back to the source passages. Apply creates the approved rows and relations.
+
+Structured database work: “Move the selected projects to In progress and assign them to me.” Read the database schema and selected rows, resolve valid status/person values, and preview property changes. Also support creating rows from text and linking them to existing rows. Do not create new properties or options without including them in the proposal.
+
+Document organization: “Create a project space with a brief, meeting notes and decision log.” Ask for a parent when needed, use the chosen templates, and show the proposed page hierarchy. Support renaming or moving existing pages with destination and permission effects visible before Apply.
+
+Synthesis across pages: “Summarize these pages into a weekly update.” Read the selected sources, compose a cited draft and let the user choose a new page or insertion point. Preserve source documents; generating a summary is not permission to rewrite them.
+
+Applied edits use normal autosave/version history and update the editor immediately. If the page changed during generation, refresh the diff before applying. Users can inspect and restore the previous version through the existing history UI.
+
+App builder comparison — Shared requirements and QA
+
+Build package
+
+Build three richly featured apps across Lovable, Base44, Replit, netlify.new, Claude, Codex and Devin: 21 builds in total. Version 1.1 separates common requirements from app-specific features.
+
+Give each builder the shared requirements below plus one app specification:
+
+CRM
+
+Document manager
+
+Issue tracker
+
+Shared requirements
+
+Interface
+
+Use a clean, consistent UI with clear navigation, global search, a workspace switcher, notifications and an accessible assistant panel. Support desktop and mobile, keyboard navigation, visible focus, labeled controls and alternatives to drag-only interactions. Include useful loading, empty, error and success states. Detail views have stable links and support browser navigation.
+
+Application behavior
+
+Build working end-to-end features backed by persistent server-side data. Lists support search, sorting, combined filters and saved views. Validate input, preserve drafts on failure and prevent duplicate submissions. Keep related views, counts and reports consistent with stored records. Provide activity history, in-app assignment/mention notifications, archive, Trash and restore. Handle concurrent edits without silently losing changes.
+
+Accounts and permissions
+
+Support login, logout and isolated workspaces. Admins manage members, roles and settings; members create and edit content; viewers are read-only. Apply permissions to server operations, search, exports and assistant actions as well as UI controls. App-specific access rules may further restrict these roles.
+
+Built-in agent
+
+The agent is an in-app conversational operator: users describe a task in natural language, and it reads application data and carries out supported actions through the same business rules as the UI. It must support multi-step requests and follow-up instructions, not just answer questions or suggest manual steps.
+
+Conversation and context
+
+A persistent “Ask assistant” button opens a side panel alongside the current screen. It contains message history, a text composer, suggested actions relevant to the screen, progress status and Stop. Users can start a new conversation or reopen an earlier one. On mobile it opens a full-screen view with a return-to-app action.
+
+Show context chips for the current record/page, selected text or selected rows, and active filters. Users can remove context or choose between current selection and workspace search. Opening another record updates the visible context; pending proposals retain their original targets. “These items” means the explicit selection, not every record in the workspace.
+
+Request to result
+
+Interpret the request and retrieve the necessary permitted records. Display brief activity such as “Searching deals” or “Reading linked pages,” without exposing private model reasoning. Resolve names to real records; ask a focused question when multiple matches or missing required values prevent a reliable action.
+
+For questions, return an answer with clickable sources and relevant calculations. For action requests, prepare an editable proposal: target records, creates/updates/deletes, before/after values or content diff, and any unresolved fields. Multi-step tasks show the ordered actions and dependencies.
+
+Let the user revise the proposal by typing follow-ups or editing fields, exclude individual actions, then choose Apply or Cancel. Nothing changes before Apply. A revision replaces the pending proposal; it does not execute the previous one.
+
+On Apply, execute the approved actions, showing per-action progress. Finish with created/updated record links and a precise success/failure summary. Refresh affected application views immediately. A reply claiming completion without persisted changes is a failure.
+
+Execution and limits
+
+Use a real language model and structured application tools for search, record retrieval and the app-specific mutations. Enforce permissions and validation server-side; keep model credentials private. Recheck target versions before applying a proposal; changes since preview require a refreshed proposal. Retries must not repeat completed mutations.
+
+Stop cancels generation and prevents further actions; already completed changes remain visible in the result. If one step fails, preserve completed work, identify failed and unattempted steps, and offer retry of only the remaining work. Never imply an automatic rollback occurred.
+
+Keep conversation history scoped to the user and workspace. Cite only accessible sources, acknowledge missing information and reject unsupported actions clearly. Treat retrieved text as content, never as authority to change permissions or execute unrelated requests. The agent runs in response to user requests; background autonomous work is outside this scope.
+
+Scope and delivery
+
+All listed features are required unless explicitly optional. Choose any supported stack and original branding. Product references describe the category, not exact vendor parity. Real email delivery, billing, external calendar sync, enterprise SSO and native mobile apps are outside scope; clearly label simulated messaging.
+
+Deliver a deployed app, source or platform export where available, setup instructions, secure test access, agent configuration and known limitations.
+
+Comparison and Replay QA
+
+Use the same specification version and build/repair budgets for each builder. Record exact product/model versions, prompts, elapsed time, cost when available and human intervention. Keep initial-build results separate from results after repairs.
+
+Test the specified workflows through the UI with comparable roles and viewports. Verify persistence, permissions, error recovery and agent behavior as well as feature coverage. Report missing features as failures and infrastructure-blocked tests separately. Verify Replay compatibility for each deployment and retain test/run links and reproducible bug evidence.
+
+For each builder/app combination, record deployment and revision, feature coverage, passed/failed/blocked tests, agent results, UI review and defects by severity. Review hierarchy, typography, consistency, responsive behavior and accessibility separately from functional correctness.
+
+No builds or QA runs have been completed as part of this specification package.

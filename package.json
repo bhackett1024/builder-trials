@@ -1,0 +1,1 @@
+{"name":"builder-trials","version":"1.0.0","private":true,"type":"module","description":"Public app-builder comparison indexed by shared specifications and automated QA journeys","scripts":{"test":"node --test tests/*.test.js","start":"python3 -m http.server 4173 --directory dist","check":"node --check dist/app.js && node --check dist/model.js"}}
