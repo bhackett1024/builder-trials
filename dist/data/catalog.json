@@ -258,10 +258,7 @@
         "No results from an evaluation against the shared journey list are recorded."
       ],
       "builderEvidence": null,
-      "qaProject": {
-        "id": "proj-northstar-crm-lovable-mxsbkzrs",
-        "url": "https://qa.replay.io/p/proj-northstar-crm-lovable-mxsbkzrs/overview"
-      }
+      "qaProject": null
     },
     {
       "id": "crm-base44",
@@ -284,10 +281,7 @@
         "loginChangesPreserved": true,
         "verification": "Builder source-diff report; Base44 Current Live and publication confirmation. No product testing."
       },
-      "qaProject": {
-        "id": "proj-northstar-crm-base44-mxsbl3qw",
-        "url": "https://qa.replay.io/p/proj-northstar-crm-base44-mxsbl3qw/overview"
-      }
+      "qaProject": null
     },
     {
       "id": "crm-replit",
@@ -302,10 +296,7 @@
         "No results from an evaluation against the shared journey list are recorded."
       ],
       "builderEvidence": null,
-      "qaProject": {
-        "id": "proj-northstar-crm-replit-mxsbl709",
-        "url": "https://qa.replay.io/p/proj-northstar-crm-replit-mxsbl709/overview"
-      }
+      "qaProject": null
     },
     {
       "id": "crm-netlify-new",
